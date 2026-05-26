@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Blockchain</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1 style="text-align:center;">
+    Blockchain Simulada
+</h1>
+
+<div id="blockchain"></div>
+
+<script>
+
+    async function cargarBlockchain(){
+
+        const response = await fetch(
+            "http://localhost:8080/api/blockchain"
+        );
+
+        const blocks = await response.json();
+
+        let html = "";
+
+        blocks.forEach(block => {
+
+            html += `
+                <div class="block">
+
+                    <h3>Bloque ${block.index}</h3>
+
+                    <p><strong>Timestamp:</strong> ${block.timestamp}</p>
+
+                    <p><strong>Data:</strong> ${block.data}</p>
+
+                    <p><strong>Previous Hash:</strong> ${block.previousHash}</p>
+
+                    <p><strong>Hash:</strong> ${block.hash}</p>
+
+                </div>
+            `;
+        });
+
+        document.getElementById("blockchain").innerHTML = html;
+    }
+
+    cargarBlockchain();
+
+</script>
+
+</body>
+</html>
